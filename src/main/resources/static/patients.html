@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients - MediHelp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <h1 class="logo">🏥 MediHelp</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="requests.html">Requests</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <section class="form-section">
+                <h2>Create New Patient</h2>
+                <form id="patientForm" class="form">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name:</label>
+                        <input type="text" id="patientName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">Phone Number:</label>
+                        <input type="tel" id="patientPhone" name="phone" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Patient</button>
+                </form>
+                <div id="patientMessage" class="message"></div>
+            </section>
+
+            <section class="list-section">
+                <h2>All Patients</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsTable">
+                        <tr><td colspan="4" class="loading">Loading patients...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/patients.js"></script>
+</body>
+</html>

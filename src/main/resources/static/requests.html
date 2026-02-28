@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requests - MediHelp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <h1 class="logo">🏥 MediHelp</h1>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="patients.html">Patients</a></li>
+                <li><a href="requests.html">Requests</a></li>
+            </ul>
+        </nav>
+
+        <main class="content">
+            <section class="form-section">
+                <h2>Create New Request</h2>
+                <form id="requestForm" class="form">
+                    <div class="form-group">
+                        <label for="patientId">Patient ID:</label>
+                        <input type="text" id="patientId" name="patientId" placeholder="Enter patient ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestType">Request Type:</label>
+                        <select id="requestType" name="requestType" required>
+                            <option value="">Select a request type</option>
+                            <option value="LAB">LAB</option>
+                            <option value="INSURANCE">INSURANCE</option>
+                            <option value="BILLING">BILLING</option>
+                            <option value="APPOINTMENT">APPOINTMENT</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Request</button>
+                </form>
+                <div id="requestMessage" class="message"></div>
+            </section>
+
+            <section class="list-section">
+                <h2>All Requests</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Patient</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Current Department</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestsTable">
+                        <tr><td colspan="7" class="loading">Loading requests...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for request details -->
+    <div id="requestModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Request Details</h2>
+            <div id="requestDetails"></div>
+            <div id="movementHistory"></div>
+            <button onclick="closeModal()" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/requests.js"></script>
+</body>
+</html>
